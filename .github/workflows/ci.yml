@@ -1,0 +1,21 @@
+name: Purlin & Composite Deck CI
+
+on:
+  push:
+    branches: ["main", "codex/*", "audit/*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install openpyxl
+      - name: Run IS 801:1975 and composite deck audit tests
+        run: |
+          python -m unittest test_is801_formulas.py test_composite_deck_audit.py -v
+          python composite_deck_audit.py
